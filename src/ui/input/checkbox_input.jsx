@@ -1,4 +1,5 @@
 import React from 'react';
+import DOMPurify from 'dompurify';
 import InputWrap from './input_wrap';
 
 export default class CheckboxInput extends React.Component {
@@ -35,8 +36,12 @@ export default class CheckboxInput extends React.Component {
           />
           {placeholderHTML ? (
             // placeholderHTML allows raw HTML
+            // dangerouslySetInnerHTML input is sanitized using dompurify
             // eslint-disable-next-line react/no-danger
-            <span className={spanClass} dangerouslySetInnerHTML={{ __html: placeholderHTML }} />
+            <span
+              className={spanClass}
+              dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(placeholderHTML) }}
+            />
           ) : (
             <span className={spanClass}>{placeholder}</span>
           )}
